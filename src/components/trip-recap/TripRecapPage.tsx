@@ -11,6 +11,7 @@ import MediaQueue, {type MediaUploadRecord} from "@/components/trip-recap/MediaQ
 import PlacePlanner, {type PlannedPlace} from "@/components/trip-recap/PlacePlanner";
 import Segmented from "@/components/trip-recap/Segmented";
 import StopEditor from "@/components/trip-recap/StopEditor";
+import TripMark from "@/components/trip-recap/TripMark";
 import {ARROW, FRAME_IDS, FRAMES, type FrameId, MAP_STYLE_IDS, MAP_STYLES, type MapStyleId} from "@/lib/recap-scene";
 import {
   analyzeSession,
@@ -541,11 +542,11 @@ export default function TripRecapPage() {
       : `${exportDimensions(frame, quality).join("×")} · ${exportLength} s at ${playbackSpeed === 0.5 ? "½" : playbackSpeed}× · MP4`;
 
   return (
-    <Theme theme={tripRecapTheme} mode="system">
+    <Theme theme={tripRecapTheme} mode="dark">
       <div className="studio">
         <header className={trip ? "studio-head is-working" : "studio-head"}>
           <a className="studio-brand" href="/">
-            <img className="studio-mark" src="/icon.svg" alt="" aria-hidden="true" width={28} height={28} />
+            <TripMark className="studio-mark" />
             <h1>Trip Recap</h1>
           </a>
           <p className="studio-summary">{summary}</p>
@@ -771,7 +772,7 @@ export default function TripRecapPage() {
             </nav>
           </footer>
         )}
-        <Toaster position="bottom-right" theme="system" richColors closeButton />
+        <Toaster position="bottom-right" theme="dark" richColors closeButton />
       </div>
     </Theme>
   );
